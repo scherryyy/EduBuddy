@@ -1,0 +1,2 @@
+# EduBuddy
+EduBuddy Tuition Website
