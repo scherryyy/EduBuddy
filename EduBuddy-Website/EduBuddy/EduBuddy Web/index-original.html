@@ -1,0 +1,326 @@
+EduBuddy_Website/EduBuddy_Website/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduBuddy online tutoring for primary and secondary students. Book a personalised learning session.">
+  <title>EduBuddy | Learn Better. Grow Smarter.</title>
+  <style>
+    :root {
+      --navy: #173b57;
+      --navy-deep: #102c43;
+      --blue: #dcecf2;
+      --blue-strong: #4f829d;
+      --cream: #fbfaf6;
+      --ink: #203342;
+      --muted: #667783;
+      --line: #e4e9ec;
+      --white: #ffffff;
+      --green: #247a5a;
+      --shadow: 0 18px 50px rgba(23,59,87,.10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--cream); color: var(--ink); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { background: var(--navy-deep); color: #eaf3f7; font-size: .82rem; padding: 8px 0; text-align: center; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(251,250,246,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(228,233,236,.85); }
+    .nav { display:flex; align-items:center; justify-content:space-between; min-height:76px; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; color:var(--navy); font-weight:850; font-size:1.25rem; letter-spacing:-.04em; }
+    .brand-mark { width:39px; height:39px; display:grid; place-items:center; border-radius:13px; color:white; background:var(--navy); font-size:1.25rem; }
+    .nav-links { display:flex; align-items:center; gap:28px; color:#536775; font-size:.92rem; font-weight:650; }
+    .nav-links a:hover { color:var(--blue-strong); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 19px; border-radius:999px; border:0; cursor:pointer; font-weight:750; transition:.2s ease; }
+    .btn-primary { background:var(--navy); color:white; box-shadow:0 8px 18px rgba(23,59,87,.16); }
+    .btn-primary:hover { background:var(--navy-deep); transform:translateY(-2px); }
+    .btn-light { background:white; color:var(--navy); border:1px solid var(--line); }
+    .menu-btn { display:none; background:transparent; border:0; color:var(--navy); font-size:1.5rem; cursor:pointer; }
+    .hero { padding:76px 0 66px; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.04fr .96fr; align-items:center; gap:54px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px; background:#eaf2f5; color:var(--blue-strong); font-size:.78rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+    h1 { color:var(--navy-deep); font-size:clamp(2.7rem, 5.3vw, 4.8rem); line-height:1.04; letter-spacing:-.065em; margin:19px 0 20px; }
+    h1 span { color:var(--blue-strong); }
+    .hero-copy { max-width:560px; color:var(--muted); font-size:1.08rem; margin:0 0 28px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .trust-row { display:flex; align-items:center; gap:18px; margin-top:30px; color:var(--muted); font-size:.85rem; }
+    .trust-item { display:flex; align-items:center; gap:7px; }
+    .check { color:var(--green); font-weight:900; }
+    .hero-art { min-height:430px; border-radius:32px; position:relative; background:linear-gradient(145deg,#dcecf2,#eef2ed); padding:28px; display:flex; align-items:center; justify-content:center; }
+    .study-card { width:min(100%,420px); background:white; border-radius:24px; padding:25px; box-shadow:var(--shadow); transform:rotate(2deg); position:relative; z-index:2; }
+    .card-top { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:.82rem; font-weight:700; }
+    .avatar-row { display:flex; gap:9px; margin:20px 0; }
+    .avatar { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:#e8f1f4; font-size:1.2rem; }
+    .progress { height:9px; border-radius:99px; background:#edf1f3; overflow:hidden; margin:8px 0 17px; }
+    .progress span { display:block; width:76%; height:100%; background:#6b9bb1; border-radius:99px; }
+    .mini-subjects { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .mini-subject { background:#f6f8f7; padding:12px; border-radius:13px; font-size:.84rem; font-weight:750; }
+    .floating-note { position:absolute; z-index:3; background:white; border-radius:16px; padding:13px 16px; box-shadow:var(--shadow); font-size:.84rem; font-weight:750; }
+    .note-one { left:0; bottom:42px; transform:rotate(-4deg); }
+    .note-two { right:0; top:50px; transform:rotate(4deg); }
+    section { padding:72px 0; }
+    .section-heading { max-width:650px; margin:0 auto 38px; text-align:center; }
+    .section-heading h2 { color:var(--navy-deep); font-size:clamp(2rem,3.5vw,2.8rem); letter-spacing:-.05em; line-height:1.13; margin:12px 0; }
+    .section-heading p { color:var(--muted); margin:0; }
+    .subjects { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .subject-card { background:white; border:1px solid var(--line); border-radius:19px; padding:22px; transition:.2s; }
+    .subject-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+    .subject-icon { width:48px; height:48px; display:grid; place-items:center; background:#edf4f6; border-radius:15px; font-size:1.45rem; }
+    .subject-card h3 { margin:15px 0 5px; color:var(--navy); font-size:1.05rem; }
+    .subject-card p { margin:0; color:var(--muted); font-size:.88rem; }
+    .levels { background:#eef3f3; }
+    .level-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .level-card { background:white; border-radius:var(--radius); padding:28px; display:flex; gap:18px; align-items:flex-start; }
+    .level-icon { font-size:2rem; }
+    .level-card h3 { margin:0 0 6px; color:var(--navy); }
+    .level-card p { margin:0; color:var(--muted); font-size:.92rem; }
+    .how-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .step { padding:24px; border:1px solid var(--line); border-radius:18px; background:white; }
+    .step-number { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:var(--navy); color:white; font-weight:800; }
+    .step h3 { color:var(--navy); margin:15px 0 6px; }
+    .step p { color:var(--muted); margin:0; font-size:.9rem; }
+    .booking-section { background:linear-gradient(180deg,#eef3f3 0%,#fbfaf6 100%); }
+    .booking-wrap { display:grid; grid-template-columns:.72fr 1.28fr; gap:30px; align-items:start; }
+    .booking-intro { background:var(--navy); color:white; padding:30px; border-radius:24px; position:sticky; top:105px; }
+    .booking-intro h2 { font-size:2rem; line-height:1.1; letter-spacing:-.05em; margin:12px 0; }
+    .booking-intro p { color:#d5e3eb; font-size:.93rem; }
+    .booking-points { list-style:none; padding:0; margin:24px 0 0; }
+    .booking-points li { padding:9px 0; border-top:1px solid rgba(255,255,255,.15); color:#e6f0f4; font-size:.9rem; }
+    form { background:white; border:1px solid var(--line); border-radius:24px; padding:30px; box-shadow:var(--shadow); }
+    .form-title { margin:0 0 5px; color:var(--navy); font-size:1.45rem; }
+    .form-subtitle { margin:0 0 24px; color:var(--muted); font-size:.9rem; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:17px; }
+    .field { display:flex; flex-direction:column; gap:7px; }
+    .field.full { grid-column:1/-1; }
+    label { font-size:.85rem; font-weight:750; color:#405563; }
+    input, select, textarea { width:100%; padding:12px 13px; border:1px solid #dce4e8; border-radius:11px; background:#fff; color:var(--ink); outline:none; }
+    input:focus, select:focus, textarea:focus { border-color:var(--blue-strong); box-shadow:0 0 0 3px rgba(79,130,157,.12); }
+    textarea { resize:vertical; min-height:90px; }
+    .form-note { color:var(--muted); font-size:.78rem; margin:13px 0 18px; }
+    .submit-btn { width:100%; }
+    .success { display:none; margin-top:18px; padding:17px; border-radius:14px; background:#eaf5ef; border:1px solid #cce7d8; color:#205d43; }
+    .success.show { display:block; }
+    .success h3 { margin:0 0 7px; }
+    .success p { margin:4px 0; font-size:.88rem; }
+    .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    details { background:white; border:1px solid var(--line); border-radius:15px; padding:17px 19px; }
+    summary { color:var(--navy); font-weight:750; cursor:pointer; }
+    details p { color:var(--muted); font-size:.9rem; margin:12px 0 0; }
+    footer { background:var(--navy-deep); color:white; padding:34px 0; }
+    .footer-row { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    footer p { color:#c9d8e0; margin:5px 0 0; font-size:.85rem; }
+    .footer-small { color:#b6c8d2; font-size:.78rem; text-align:right; }
+    @media (max-width:850px) {
+      .hero-grid,.booking-wrap { grid-template-columns:1fr; }
+      .hero-art { min-height:360px; }
+      .subjects { grid-template-columns:repeat(2,1fr); }
+      .booking-intro { position:static; }
+      .nav-links { display:none; position:absolute; top:76px; left:0; right:0; background:var(--cream); padding:20px; border-bottom:1px solid var(--line); flex-direction:column; }
+      .nav-links.open { display:flex; }
+      .menu-btn { display:block; }
+      .nav .btn { display:none; }
+    }
+    @media (max-width:560px) {
+      .container { width:min(100% - 28px,1120px); }
+      .hero { padding:52px 0; }
+      section { padding:55px 0; }
+      .subjects,.level-grid,.how-grid,.faq-grid,.form-grid { grid-template-columns:1fr; }
+      .field.full { grid-column:auto; }
+      form { padding:21px; }
+      .hero-art { min-height:320px; padding:18px; }
+      .note-one { left:-4px; bottom:20px; }
+      .note-two { right:-4px; top:24px; }
+      .footer-row { align-items:flex-start; flex-direction:column; }
+      .footer-small { text-align:left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Personalised online tutoring for primary &amp; secondary students</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="EduBuddy home"><span class="brand-mark">✦</span> EduBuddy</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#subjects">Subjects</a><a href="#levels">Who We Help</a><a href="#how">How It Works</a><a href="#booking">Booking</a>
+      </nav>
+      <a class="btn btn-primary" href="#booking">Book a Session <span>→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✦ Your learning companion</span>
+          <h1>Learn better.<br><span>Grow smarter.</span></h1>
+          <p class="hero-copy">Make learning feel less overwhelming with supportive online tutoring, clear explanations and lessons shaped around each student's needs.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking">Book your first session <span>→</span></a>
+            <a class="btn btn-light" href="#subjects">Explore subjects</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-item"><span class="check">✓</span> Online learning</span>
+            <span class="trust-item"><span class="check">✓</span> Flexible sessions</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of an online learning dashboard">
+          <div class="floating-note note-one">📚 Small steps, big progress</div>
+          <div class="floating-note note-two">⭐ Your goals matter</div>
+          <div class="study-card">
+            <div class="card-top"><span>MY LEARNING SPACE</span><span>•••</span></div>
+            <h2 style="color:#173b57;margin:18px 0 3px;font-size:1.45rem;">Keep growing!</h2>
+            <p style="color:#71818a;margin:0;font-size:.86rem;">Every lesson is a new opportunity.</p>
+            <div class="avatar-row"><div class="avatar">📐</div><div class="avatar">🧪</div><div class="avatar">📖</div><div class="avatar">💡</div></div>
+            <div style="display:flex;justify-content:space-between;font-size:.8rem;font-weight:750;color:#536775;"><span>Learning journey</span><span>In progress</span></div>
+            <div class="progress"><span></span></div>
+            <div class="mini-subjects"><div class="mini-subject">➗ Mathematics</div><div class="mini-subject">🔬 Science</div><div class="mini-subject">📘 English</div><div class="mini-subject">⚛️ Physics</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="subjects">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">What we teach</span><h2>Find the subject you want to grow in.</h2><p>Choose a subject and get guided support to understand it with confidence.</p></div>
+        <div class="subjects">
+          <article class="subject-card"><div class="subject-icon">➗</div><h3>Mathematics</h3><p>Build understanding through step-by-step practice.</p></article>
+          <article class="subject-card"><div class="subject-icon">🔬</div><h3>Science</h3><p>Explore key concepts and connect ideas clearly.</p></article>
+          <article class="subject-card"><div class="subject-icon">📘</div><h3>English</h3><p>Strengthen reading, writing and communication.</p></article>
+          <article class="subject-card"><div class="subject-icon">⚛️</div><h3>Physics</h3><p>Make challenging topics easier to understand.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="levels" id="levels">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Who we help</span><h2>Support for every stage of learning.</h2><p>Lessons are designed for students at different stages of their school journey.</p></div>
+        <div class="level-grid">
+          <article class="level-card"><div class="level-icon">🌱</div><div><h3>Primary School</h3><p>Build strong foundations, practise essential skills and develop positive learning habits.</p></div></article>
+          <article class="level-card"><div class="level-icon">🚀</div><div><h3>Secondary School</h3><p>Strengthen subject knowledge, work through difficult topics and prepare for assessments.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Simple process</span><h2>Three steps to get started.</h2><p>Booking a learning session is simple and convenient.</p></div>
+        <div class="how-grid">
+          <article class="step"><div class="step-number">1</div><h3>Choose a subject</h3><p>Select the subject and school level where you would like support.</p></article>
+          <article class="step"><div class="step-number">2</div><h3>Request a session</h3><p>Complete the booking form with your preferred date and time.</p></article>
+          <article class="step"><div class="step-number">3</div><h3>Get confirmation</h3><p>Our team will review the request and contact you to confirm the session.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="container booking-wrap">
+        <aside class="booking-intro">
+          <span class="eyebrow" style="background:rgba(255,255,255,.13);color:#e5f2f7;">Let's get started</span>
+          <h2>Ready to make learning click?</h2>
+          <p>Tell us a little about the student and the session you are looking for. We'll use these details to follow up about your request.</p>
+          <ul class="booking-points">
+            <li>✓ Online tutoring sessions</li>
+            <li>✓ Primary and secondary levels</li>
+            <li>✓ Subject-focused learning support</li>
+          </ul>
+        </aside>
+        <form id="bookingForm">
+          <h2 class="form-title">Book a tutoring session</h2>
+          <p class="form-subtitle">Complete the form below to submit a booking request.</p>
+          <div class="form-grid">
+            <div class="field"><label for="studentName">Student's name *</label><input id="studentName" name="studentName" type="text" placeholder="Enter full name" required></div>
+            <div class="field"><label for="contact">Parent / guardian contact *</label><input id="contact" name="contact" type="tel" placeholder="Phone number or email" required></div>
+            <div class="field"><label for="level">School level *</label><select id="level" name="level" required><option value="">Choose level</option><option>Primary School</option><option>Secondary School</option></select></div>
+            <div class="field"><label for="year">Year / Form *</label><select id="year" name="year" required><option value="">Choose year / form</option></select></div>
+            <div class="field"><label for="subject">Subject *</label><select id="subject" name="subject" required><option value="">Choose subject</option><option>Mathematics</option><option>Science</option><option>English</option><option>Physics</option><option>Other / Discuss with us</option></select></div>
+            <div class="field"><label for="duration">Session duration *</label><select id="duration" name="duration" required><option value="">Choose duration</option><option>1 hour</option><option>1.5 hours</option><option>2 hours</option></select></div>
+            <div class="field"><label for="date">Preferred date *</label><input id="date" name="date" type="date" required></div>
+            <div class="field"><label for="time">Preferred time *</label><select id="time" name="time" required><option value="">Choose time</option><option>9:00 AM – 10:00 AM</option><option>10:00 AM – 11:00 AM</option><option>2:00 PM – 3:00 PM</option><option>3:00 PM – 4:00 PM</option><option>8:00 PM – 9:00 PM</option></select></div>
+            <div class="field full"><label for="notes">What would you like help with? (optional)</label><textarea id="notes" name="notes" placeholder="For example: fractions, algebra, grammar or exam revision..."></textarea></div>
+          </div>
+          <p class="form-note">* Required fields. Submitting this form sends a request only; the session is not confirmed until the EduBuddy team contacts you.</p>
+          <button class="btn btn-primary submit-btn" type="submit">Submit booking request <span>→</span></button>
+          <div class="success" id="successMessage" role="status" aria-live="polite">
+            <h3>✓ Booking request prepared!</h3>
+            <p id="successText"></p>
+            <p><strong>Next step:</strong> The EduBuddy team will contact the parent / guardian to confirm availability.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Need to know</span><h2>Frequently asked questions.</h2></div>
+        <div class="faq-grid">
+          <details><summary>Are lessons conducted online?</summary><p>Yes. EduBuddy is presented as an online-only tutoring service. Session access details would be shared after a booking is confirmed.</p></details>
+          <details><summary>Who can book a session?</summary><p>Parents or guardians can submit a request for primary or secondary school students.</p></details>
+          <details><summary>Is my booking confirmed immediately?</summary><p>No. Submitting the form sends a booking request. The team must contact you to confirm the tutor's availability.</p></details>
+          <details><summary>Can I request help with a specific topic?</summary><p>Yes. Use the additional notes field in the booking form to tell us which topic the student would like to focus on.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><a class="brand" href="#home" style="color:white;"><span class="brand-mark" style="background:#fff;color:#173b57;">✦</span> EduBuddy</a><p>Learn better. Grow smarter.</p></div>
+      <div class="footer-small">Online tutoring for primary &amp; secondary students.<br>© <span id="yearNow"></span> EduBuddy. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+
+    const levelSelect = document.getElementById('level');
+    const yearSelect = document.getElementById('year');
+    function updateYearOptions() {
+      const isPrimary = levelSelect.value === 'Primary School';
+      const options = isPrimary
+        ? ['Year 1','Year 2','Year 3','Year 4','Year 5','Year 6']
+        : ['Form 1','Form 2','Form 3','Form 4','Form 5'];
+      yearSelect.innerHTML = '<option value="">Choose year / form</option>' +
+        options.map(item => `<option>${item}</option>`).join('');
+    }
+    levelSelect.addEventListener('change', updateYearOptions);
+
+    const dateInput = document.getElementById('date');
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+    dateInput.min = localToday;
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    document.getElementById('bookingForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      const data = new FormData(this);
+      const name = data.get('studentName').trim();
+      const date = new Date(data.get('date') + 'T00:00:00').toLocaleDateString('en-MY', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+      document.getElementById('successText').textContent =
+        `Thank you, ${name}. Your ${data.get('subject')} request for ${data.get('year')} on ${date} (${data.get('time')}) has been recorded in this demo.`;
+      document.getElementById('successMessage').classList.add('show');
+      document.getElementById('successMessage').scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+  </script>
+</body>
+</html>
